@@ -6650,10 +6650,13 @@ export function createChoices(chapterSection) {
                 ],
                 [ //45
                     {
-
+                        label: "Enter",
+                        newScene: 152,
+                        newChoice: 104,
                         newImage: 30,
                         key: "0",
-                        newSection: "Dungeon"
+                        newSection: "Dungeon",
+                        sfx: "/sfx/door close.mp3",
                     }
                 ]
             ];
@@ -7834,14 +7837,170 @@ export function createChoices(chapterSection) {
                         label: "\"...\"",
                         newScene: 0,
                         newChoice: 0,
-                        newImage: -1, //a broom closet
+                        newImage: 42, //a broom closet
                         key: "0",
                         newSection: "Stronghold A"
                     }
                 ],
                 [ //104 (find the dungeon house after staying behind)
                     {
-
+                        label: "Continue",
+                        newScene: 1,
+                        newChoice: 105,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //105
+                    {
+                        label: "Continue",
+                        newScene: 153,
+                        newChoice: 106,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //106
+                    {
+                        label: "Continue",
+                        newScene: 154,
+                        newChoice: 107,
+                        newImage: 36,
+                        key: "0"
+                    }
+                ],
+                [ //107
+                    {
+                        label: "\"I'll lead if it makes you feel better\"",
+                        newScene: 156,
+                        newChoice: 108,
+                        newImage: -1,
+                        key: "0"
+                    },
+                    {
+                        label: "\"Would you rather go back to the cabin?\"",
+                        newScene: 157,
+                        newChoice: 108,
+                        newImage: -1,
+                        key: "1"
+                    }
+                ],
+                [ //108
+                    {
+                        label: "Enter the staircase",
+                        newScene: 122,
+                        newChoice: 109,
+                        newImage: 37,
+                        key: "0"
+                    }
+                ],
+                [ //109
+                    {
+                        label: "Continue",
+                        newScene: 158,
+                        newChoice: 110,
+                        newImage: 38,
+                        key: "0"
+                    }
+                ],
+                [ //110
+                    {
+                        label: "Continue",
+                        newScene: 129,
+                        newChoice: 111,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //111
+                    {
+                        label: "Continue",
+                        newScene: 160,
+                        newChoice: 112,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //112
+                    {
+                        label: "\"...\"",
+                        newScene: 162,
+                        newChoice: 113,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //113
+                    {
+                        label: "\"...\"",
+                        newScene: 139,
+                        newChoice: 114,
+                        newImage: 39,
+                        key: "0"
+                    }
+                ],
+                [ //114
+                    {
+                        label: "Continue",
+                        newScene: 163,
+                        newChoice: 115,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //115
+                    {
+                        label: "Continue",
+                        newScene: 165,
+                        newChoice: 116,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //116
+                    {
+                        label: "Continue",
+                        newScene: 146,
+                        newChoice: 117,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //117
+                    {
+                        label: "\"...\"",
+                        newScene: 149,
+                        newChoice: 118,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //118
+                    {
+                        label: "\"...\"",
+                        newScene: 150,
+                        newChoice: 119,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //119
+                    {
+                        label: "\"...\"",
+                        newScene: 167,
+                        newChoice: 120,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //120
+                    {
+                        label: "\"...\"",
+                        newScene: 0,
+                        newChoice: 0,
+                        newImage: 42, //show a broom closet
+                        key: "0",
+                        newSection: "Stronghold B"
                     }
                 ]
             ];
@@ -7931,24 +8090,30 @@ export function createChoices(chapterSection) {
                 [ //9
                     {
                         label: "\"We have to keep going, especially if they're still alive\"",
-
-
+                        newScene: 27,
+                        newChoice: 13,
                         newImage: -1,
-                        key: "0"
+                        key: "0",
+                        sfx: "/sfx/Phobos sound.mp3",
+                        loop: true
                     },
                     {
                         label: "\"What do we do now?\"",
-
-
+                        newScene: 27,
+                        newChoice: 13,
                         newImage: -1,
-                        key: "1"
+                        key: "1",
+                        sfx: "/sfx/Phobos sound.mp3",
+                        loop: true
                     },
                     {
                         label: "\"...\"",
-
-
+                        newScene: 27,
+                        newChoice: 13,
                         newImage: -1,
-                        key: "2"
+                        key: "2",
+                        sfx: "/sfx/Phobos sound.mp3",
+                        loop: true
                     }
                 ],
                 [ //10 (if you did go the bathroom and never went to the lodge)
@@ -7978,12 +8143,231 @@ export function createChoices(chapterSection) {
                 ],
                 [ //12
                     {
-                        label: "Continue seraching",
-                        
+                        label: "Continue searching",
+                        newScene: 27,
+                        newChoice: 13,
+                        newImage: -1,
+                        key: "0",
+                        sfx: "/sfx/Phobos sound.mp3",
+                        loop: true
+                    }
+                ],
+                [ //13
+                    {
+                        label: "!!!!",
+                        newScene: 28,
+                        newChoice: 14,
                         newImage: -1,
                         key: "0"
                     }
-                ]
+                ],
+                [ //14
+                    {
+                        label: "!!!!",
+                        newScene: 29,
+                        newChoice: 15,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //15
+                    {
+                        label: "RUN",
+                        newScene: 30,
+                        newChoice: 16,
+                        newImage: -1, 
+                        key: "0"
+                    },
+                    {
+                        label: "Stay with your friends",
+
+                        key: "1"
+                    }
+                ],
+                [ //16 (run)
+                    {
+                        label: "\"...\"",
+                        newScene: 31,
+                        newChoice: 17,
+                        newImage: -1, //the room
+                        key: "0"
+                    }
+                ],
+                    [ //17 (Pepper)
+                        {
+                            label: "\"...\"",
+                            newScene: 32,
+                            newChoice: 18,
+                            newImage: -1,
+                            key: "0"
+                        }
+                    ],
+                    [ //18
+                        {
+                            label: "\"...\"",
+                            newScene: 33,
+                            newChoice: 19,
+                            newImage: -1,
+                            key: "0"
+                        }
+                    ],
+                    [ //19
+                        {
+                            label: "\"Where are the others?\"",
+                            newScene: 34,
+                            newChoice: 20,
+                            newImage: -1,
+                            key: "0"
+                        },
+                        {
+                            label: "Hug her back",
+                            newScene: 35,
+                            newChoice: 20,
+                            newImage: -1,
+                            key: "1"
+                        },
+                        {
+                            label: "\"...\"",
+                            newScene: 36,
+                            newChoice: 21,
+                            newImage: -1,
+                            key: "2"
+                        }
+                    ],
+                    [ //20
+                        {
+                            label: "\"...\"",
+                            newScene: 36,
+                            newChoice: 21,
+                            newImage: -1,
+                            key: "0"
+                        }
+                    ],
+                    [ //21
+                        {
+                            label: "\"...\"",
+                            newScene: 37,
+                            newChoice: 22,
+                            newImage: -1,
+                            key: "0"
+                        }
+                    ]
             ];
+        case "Stronghold B":
+            return [
+                [ //0
+                    {
+                        label: "\"...\"",
+                        newScene: 1,
+                        newChoice: 1,
+                        newImage: -1, //the hallway
+                        key: "0"
+                    }
+                ],
+                [ //1
+                    {
+                        label: "\"...\"",
+                        newScene: 2,
+                        newChoice: 2,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //2
+                    {
+                        label: "\"...\"",
+                        newScene: 4,
+                        newChoice: 3,
+                        newImage: -1, //lobby
+                        key: "0"
+                    }
+                ],
+                [ //3
+                    {
+                        label: "\"...\"",
+                        newScene: 6,
+                        newChoice: 5,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //4
+                    {
+                        label: "\"...\"",
+                        newScene: 8,
+                        newChoice: 5,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //5
+                    {
+                        label: "\"...\"",
+                        newScene: 9,
+                        newChoice: 6,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //6
+                    {
+                        label: "\"...\"",
+                        newScene: 11,
+                        newChoice: 8,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //7
+                    {
+                        label: "\"...\"",
+                        newScene: 13,
+                        newChoice: 8,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //8
+                    {
+                        label: "\"...\"",
+                        newScene: 14,
+                        newChoice: 9,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //9
+                    {
+                        label: "\"...\"",
+                        newScene: 15,
+                        newChoice: 10,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //10
+                    {
+                        label: "\"...\"",
+                        newScene: 16,
+                        newChoice: 11,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //11
+                    {
+                        label: "\"...\"",
+                        newScene: 18,
+                        newChoice: 12,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //12
+                    {
+
+                    }
+                ]
+            ]
     }
 }

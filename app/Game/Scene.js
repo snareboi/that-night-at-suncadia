@@ -57,13 +57,13 @@ export default function Scene() {
     const [playerName, updateName] = useState("");
     const [scene, updateScene] = useState(0);
     const [currChoices, updateChoices] = useState(0);
-    const [currSection, updateSection] = useState("Intro");
+    const [currSection, updateSection] = useState("Stronghold A");
     
     const [choices, modifyChoices] = useState(createChoices(currSection));
     const [text, updateText] = useState(null);
 
     const [images, setImages] = useState(null);
-    const [currImage, changeImage] = useState(0);
+    const [currImage, changeImage] = useState(42);
 
     const [tempScene, setTemp] = useState(null);
    
@@ -117,14 +117,14 @@ export default function Scene() {
       1, //who did you save in the first monster encounter? 0 - weren't there, 1 - Ben, 2 - Alicia
 
       //15
-      false, //did you go to the bathroom in the park?
+      true, //did you go to the bathroom in the park?
 
       //16
       true, //did you keep the lights on?
 
       //Act 3
       //17
-      true, //did you call your mom?
+      false, //did you call your mom?
 
       //18
       false, //did you check on Pepper?
@@ -219,7 +219,7 @@ export default function Scene() {
         checkSpecialCondition(choices, currSection, conditions);
       }
       //for testing sake, it will check every choice for special conditions
-      // checkSpecialCondition(choices, currSection, conditions);
+      checkSpecialCondition(choices, currSection, conditions);
 
       if (choice.newSection != null) {
         updateSection(choice.newSection);

@@ -386,6 +386,7 @@ export function checkSpecialCondition(choices, section, conditions) {
         if (conditions[8]) { //if you helped Ben through his problems
         choices[66][0].newScene = 111;
         choices[66][0].newChoice = 67;
+        choices[66][0].song = "/audio/Hug Energy.mp3";
         choices[66][0].sfx = "";
         choices[66][0].condition = 19;
         choices[66][0].type = "boolean"
@@ -552,63 +553,63 @@ export function checkSpecialCondition(choices, section, conditions) {
         break;
     case "Stay":
         if (conditions[17]) {
-        choices[6][2] = {
-            label: "\"My mom is coming to get us\"",
-            newScene: 11,
-            newChoice: 7,
-            newImage: -1,
-            key: "2"
-        };
+            choices[6][2] = {
+                label: "\"My mom is coming to get us\"",
+                newScene: 11,
+                newChoice: 7,
+                newImage: -1,
+                key: "2"
+            };
         }
 
         if (conditions[24] >= 2) {
         
-        choices[24][0].newChoice = 25;
-        
+            choices[24][0].newChoice = 25;
+            
+
+            if (conditions[11]) {
+                choices[25][0].newScene = 33;
+            }
+        }
 
         if (conditions[11]) {
-            choices[25][0].newScene = 33;
-        }
-        }
-
-        if (conditions[11]) {
-        choices[17][1].label = "\"The monster\"";
+            choices[17][1].label = "\"The monster\"";
         }
 
         if (conditions[16]) {
-        choices[3][0].newScene = 46;
+            choices[3][0].newScene = 46;
 
-        choices[6][0].newScene = 47;
-        choices[6][1].newScene = 48;
-        choices[6][3].newScene = 49;
-        choices[7][0].newScene = 50;
-        choices[10][0].newScene = 53;
-        choices[18][0].newScene = 54;
-        choices[19][0].newScene = 55;
-        choices[20][0].newScene = 56;
-        choices[21][0].newScene = 57;
-        choices[22][0].newScene = 55;
-        choices[23][0].newScene = 58;
-        choices[24][0].newScene = 59;
+            choices[6][0].newScene = 47;
+            choices[6][1].newScene = 48;
+            choices[6][3].newScene = 49;
+            choices[7][0].newScene = 50;
+            choices[10][0].newScene = 53;
+            choices[18][0].newScene = 54;
+            choices[19][0].newScene = 55;
+            choices[20][0].newScene = 56;
+            choices[21][0].newScene = 57;
+            choices[22][0].newScene = 55;
+            choices[23][0].newScene = 58;
+            choices[24][0].newScene = 59;
 
-        choices[26][0].newScene = 60;
-        choices[28][0].newScene = 61;
-        choices[36][0].newScene = 62;
+            choices[26][0].newScene = 60;
+            choices[28][0].newScene = 61;
+            choices[36][0].newScene = 62;
 
-        choices[38][0].newScene = 64;
+            choices[38][0].newScene = 64;
 
-        choices[39][0].newScene = 67;
-        choices[40][0].newScene = 69;
-        choices[41][0].newScene = 71;
-        choices[44][0].newScene = 75;
+            choices[39][0].newScene = 67;
+            choices[40][0].newScene = 69;
+            choices[41][0].newScene = 71;
+            choices[44][0].newScene = 75;
         }
 
         if (conditions[24] >= 2 && conditions[16]) {
-        choices[9][0].newScene = 52;
+            choices[9][0].newScene = 52;
         } else if (conditions[24] >= 2) {
-        choices[9][0].newScene = 16;
+            choices[9][0].newScene = 16;
         } else if (conditions[16]) {
-        choices[9][0].newScene = 51;
+            choices[9][0].newScene = 51;
         }
         
         break;
@@ -712,6 +713,18 @@ export function checkSpecialCondition(choices, section, conditions) {
         } else if (conditions[21] < 3 && conditions[16]) { //if Alicia's alive and Roxy and Pepper were left behind
             choices[93][0].newScene = 134;
         }
+
+
+        if (conditions[16]) { //if Roxy is alive and you've stayed behind
+            choices[106][0].newScene = 155;
+            choices[109][0].newScene = 159;
+            choices[110][0].newScene = 130;
+            choices[111][0].newScene = 161;
+            choices[114][0].newScene = 164;
+            choices[115][0].newScene = 166;
+            choices[116][0].newScene = 147;
+            choices[119][0].newScene = 168;
+        }
         break;
     case "Stronghold A":
         if (conditions[16] && conditions[21] >= 4) { //if Pepper and Roxy are there
@@ -754,6 +767,34 @@ export function checkSpecialCondition(choices, section, conditions) {
             choices[4][0].newScene = 12;
         } else if (conditions[15]) { //if you went to the 
             choices[5][0].newChoice = 10;
+        }
+
+        
+        break;
+    case "Stronghold B": 
+        if (conditions[16]) {
+            choices[1][0].newScene = 3;
+            choices[2][0].newScene = 5;
+            choices[3][0].newChoice = 4;
+
+            choices[6][0].newScene = 12;
+            choices[10][0].newScene = 17;
+            choices[11][0].newScene = 19;
+        }
+
+        if (conditions[13]) {
+            choices[3][0].newScene = 7;
+        }
+        
+        if (conditions[14] == 1) {
+            choices[5][0].newScene = 10;
+        }
+
+        if (conditions[15]) {
+            choices[4][0].newChoice = 7;
+            if (!conditions[16]) {
+                choices[3][0].newChoice = 7;
+            }
         }
         break;
     }
