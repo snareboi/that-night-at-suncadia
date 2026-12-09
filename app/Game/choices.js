@@ -6201,7 +6201,7 @@ export function createChoices(chapterSection) {
                         key: "0"
                     },
                     {
-                        label: "\"Quietly nod\"",
+                        label: "Quietly nod",
                         newScene: 3,
                         newChoice: 3,
                         newImage: -1,
@@ -6290,7 +6290,9 @@ export function createChoices(chapterSection) {
                         newImage: 23,
                         key: "0",
                         sfx: "/sfx/shutdown bang.mp3",
-                        loop: false
+                        loop: false,
+                        condition: 11,
+                        type: "boolean"
                     }
                 ],
                 [ //8
@@ -6657,6 +6659,7 @@ export function createChoices(chapterSection) {
                         key: "0",
                         newSection: "Dungeon",
                         sfx: "/sfx/door close.mp3",
+                        song: "/audio/Anxiety.mp3"
                     }
                 ]
             ];
@@ -7703,7 +7706,8 @@ export function createChoices(chapterSection) {
                         newScene: 122,
                         newChoice: 89,
                         newImage: 37, //tunnel stairs image
-                        key: "0"
+                        key: "0",
+                        sfx: "stop"
                     }
                 ],
                 [ //89
@@ -8002,6 +8006,26 @@ export function createChoices(chapterSection) {
                         key: "0",
                         newSection: "Stronghold B"
                     }
+                ],
+                [ //121
+                    {
+                        label: "\"...\"",
+                        newScene: 169,
+                        newChoice: 122,
+                        newImage: -1,
+                        key: "0",
+                        sfx: "/sfx/monster screeches.mp3",
+                        loop: true
+                    }
+                ],
+                [ //122
+                    {
+                        label: "\"...\"",
+                        newScene: 170,
+                        newChoice: 88,
+                        newImage: 37,
+                        key: "0"
+                    }
                 ]
             ];
         case "Stronghold A":
@@ -8029,7 +8053,7 @@ export function createChoices(chapterSection) {
                         label: "\"...\"",
                         newScene: 6,
                         newChoice: 3,
-                        newImage: -1, //hallway picture
+                        newImage: 43, //hallway picture
                         key: "0"
                     }
                 ],
@@ -8180,7 +8204,9 @@ export function createChoices(chapterSection) {
                     },
                     {
                         label: "Stay with your friends",
-
+                        newScene: 53,
+                        newChoice: 35,
+                        newImage: -1,
                         key: "1"
                     }
                 ],
@@ -8188,7 +8214,7 @@ export function createChoices(chapterSection) {
                     {
                         label: "\"...\"",
                         newScene: 31,
-                        newChoice: 17,
+                        newChoice: 30,
                         newImage: -1, //the room
                         key: "0"
                     }
@@ -8199,7 +8225,8 @@ export function createChoices(chapterSection) {
                             newScene: 32,
                             newChoice: 18,
                             newImage: -1,
-                            key: "0"
+                            key: "0",
+                            sfx: "stop"
                         }
                     ],
                     [ //18
@@ -8251,7 +8278,396 @@ export function createChoices(chapterSection) {
                             newImage: -1,
                             key: "0"
                         }
-                    ]
+                    ],
+                    [ //22
+                        {
+                            label: "\"...\"",
+                            newScene: 38,
+                            newChoice: 23,
+                            newImage: -1,
+                            key: "0"
+                        }
+                    ],
+                    [ //23
+                        {
+                            label: "\"...\"",
+                            newScene: 39,
+                            newChoice: 24,
+                            newImage: -1, //the hallway
+                            key: "0"
+                        }
+                    ],
+                    [ //24
+                        {
+                            label: "\"...\"",
+                            newScene: 40,
+                            newChoice: 25,
+                            newImage: -1, 
+                            key: "0"
+                        }
+                    ],
+                    [ //25
+                        {
+                            label: "Room 106",
+                            newScene: 41,
+                            newChoice: 26,
+                            newImage: -1,
+                            remove: true,
+                            key: "0"
+                        },
+                        {
+                            label: "Room 108",
+                            newScene: 42,
+                            newChoice: 26,
+                            newImage: -1,
+                            remove: true,
+                            key: "1"
+                        },
+                        {
+                            label: "Room 110",
+                            newScene: 44,
+                            newChoice: 28,
+                            newImage: -1,
+                            remove: true,
+                            key: "2"
+                        },
+                        {
+                            label: "Room 112",
+                            newScene: 43,
+                            newChoice: 26,
+                            newImage: -1,
+                            remove: true,
+                            key: "3"
+                        },
+                        {
+                            label: "The stairs",
+                            newScene: 0,
+                            newChoice: 0,
+                            newImage: 44, //stair shaft
+                            key: "4",
+                            newSection: "Stairs"
+                        }
+                    ],
+                    [ //26
+                        {
+                            label: "Leave",
+                            newScene: 47,
+                            newChoice: 25,
+                            newImage: -1, //the hallway
+                            key: "0"
+                        }
+                    ],
+                    [ //27 (saw the monster)
+                        {
+                            label: "\"...\"",
+                            newScene: 45,
+                            newChoice: 29,
+                            newImage: -1,
+                            key: "0"
+                        }
+                    ],
+                    [ //28 (didn't see the monster)
+                        {
+                            label: "\"...\"",
+                            newScene: 46,
+                            newChoice: 29,
+                            newImage: -1,
+                            key: "0"
+                        }
+                    ],
+                    [ //29
+                        {
+                            label: "Leave",
+                            newScene: 48,
+                            newChoice: 25,
+                            newImage: -1, //the hallway
+                            key: "0"
+                        }
+                    ],
+                    [ //30 (no Pepper)
+                        {
+                            label: "\"...\"",
+                            newScene: 50,
+                            newChoice: 31,
+                            newImage: -1,
+                            key: "0",
+                            sfx: "stop"
+                        }
+                    ],
+                    [ //31
+                        {
+                            label: "\"...\"",
+                            newScene: 36,
+                            newChoice: 32,
+                            newImage: -1,
+                            key: "0"
+                        }
+                    ],
+                    [ //32
+                        {
+                            label: "\"...\"",
+                            newScene: 51,
+                            newChoice: 33,
+                            newImage: -1,
+                            key: "0"
+                        }
+                    ],
+                    [ //33
+                        {
+                            label: "\"...\"",
+                            newScene: 52,
+                            newChoice: 34,
+                            newImage: -1,
+                            key: "0"
+                        }
+                    ],
+                    [ //34
+                        {
+                            label: "\"...\"",
+                            newScene: 39,
+                            newChoice: 48,
+                            newImage: -1,
+                            key: "0"
+                        }
+                    ],
+                [ //35 (stay)
+                    {
+                        label: "\"...\"",
+                        newScene: 54,
+                        newChoice: 36,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //36
+                    {
+                        label: "\"...\"",
+                        newScene: 56,
+                        newChoice: 37,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //37
+                    {
+                        label: "\"...\"",
+                        newScene: 57,
+                        newChoice: 38,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                    [ //38 (else)
+                        {
+                            label: "\"...\"",
+                            newScene: 58,
+                            newChoice: 39,
+                            newImage: -1,
+                            key: "0"
+                        }
+                    ],
+                    [ //39
+                        {
+                            label: "\"...\"",
+                            newScene: 59,
+                            newChoice: 44,
+                            newImage: -1,
+                            key: "0",
+                            sfx: "stop"
+                        }
+                    ],
+                    [ //40
+                        {
+                            label: "\"...\"",
+                            newScene: 62,
+                            newChoice: 44,
+                            newImage: -1,
+                            key: "0"
+                        }
+                    ],
+                    [ //41 (Roxy w/ gun)
+                        {
+                            label: "\"...\"",
+                            newScene: 50,
+                            newChoice: 42,
+                            newImage: -1,
+                            key: "0"
+                        }
+                    ],
+                    [ //42
+                        {
+                            label: "\"...\"",
+                            newScene: 64,
+                            newChoice: 43,
+                            newImage: -1,
+                            key: "0"
+                        }
+                    ],
+                    [ //43
+                        {
+                            label: "\"Thank you\"",
+                            newScene: 65,
+                            newChoice: 44,
+                            newImage: -1,
+                            key: "0",
+                            sfx: "stop"
+                        }
+                    ],
+                [ //44
+                    {
+                        label: "\"...\"",
+                        newScene: 67,
+                        newChoice: 46,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //45
+                    {
+                        label: "\"...\"",
+                        newScene: 69,
+                        newChoice: 46,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //46
+                    {
+                        label: "\"...\"",
+                        newScene: 70,
+                        newChoice: 47,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //47
+                    {
+                        label: "\"...\"",
+                        newScene: 72,
+                        newChoice: 48,
+                        newImage: -1, //the hallway
+                        key: "0"
+                    }
+                ],
+                [ //48
+                    {
+                        label: "\"...\"",
+                        newScene: 47,
+                        newChoice: 49,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //49
+                    {
+                        label: "Room 105",
+                        newScene: 74,
+                        newChoice: 50,
+                        newImage: -1,
+                        remove: true,
+                        key: "0"
+                    },
+                    {
+                        label: "Room 106",
+                        newScene: 41,
+                        newChoice: 50,
+                        newImage: -1,
+                        remove: true,
+                        key: "1"
+                    },
+                    {
+                        label: "Room 107",
+                        newScene: 75,
+                        newChoice: 50,
+                        newImage: -1,
+                        remove: true,
+                        key: "2"
+                    },
+                    {
+                        label: "Room 108",
+                        newScene: 42,
+                        newChoice: 50,
+                        newImage: -1,
+                        remove: true,
+                        key: "3"
+                    },
+                    {
+                        label: "Room 109",
+                        newScene: 79,
+                        newChoice: 50,
+                        newImag: -1,
+                        remove: true,
+                        key: "4"
+                    },
+                    {
+                        label: "Room 110",
+                        newScene: 44,
+                        newChoice: 53,
+                        newImage: -1,
+                        remove: true,
+                        key: "5"
+                    },
+                    {
+                        label: "Room 111",
+                        newScene: 80,
+                        newChoice: 50,
+                        newImag: -1,
+                        remove: true,
+                        key: "6"
+                    },
+                    {
+                        label: "Room 112",
+                        newScene: 43,
+                        newChoice: 50,
+                        newImage: -1,
+                        remove: true,
+                        key: "7"
+                    },
+                    {
+                        label: "The stairs",
+                        newScene: 0,
+                        newChoice: 0,
+                        newImage: 44, //stair shaft
+                        key: "8",
+                        newSection: "Stairs"
+                    }
+                ],
+                [ //50
+                    {
+                        label: "Leave",
+                        newScene: 47,
+                        newChoice: 49,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //51
+                    {
+                        label: "\"...\"",
+                        newScene: 77,
+                        newChoice: 49,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //52 (saw the monster)
+                    {
+                        label: "Continue",
+                        newScene: 45,
+                        newChoice: 50,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //53 (didn't see the monster)
+                    {
+                        label: "Continue",
+                        newScene: 46,
+                        newChoice: 50,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ]
             ];
         case "Stronghold B":
             return [
@@ -8260,7 +8676,7 @@ export function createChoices(chapterSection) {
                         label: "\"...\"",
                         newScene: 1,
                         newChoice: 1,
-                        newImage: -1, //the hallway
+                        newImage: 43, //the hallway
                         key: "0"
                     }
                 ],
@@ -8313,7 +8729,7 @@ export function createChoices(chapterSection) {
                     {
                         label: "\"...\"",
                         newScene: 11,
-                        newChoice: 8,
+                        newChoice: 7,
                         newImage: -1,
                         key: "0"
                     }
@@ -8351,12 +8767,14 @@ export function createChoices(chapterSection) {
                         newScene: 16,
                         newChoice: 11,
                         newImage: -1,
-                        key: "0"
+                        key: "0",
+                        condition: 25,
+                        type: "boolean"
                     }
                 ],
                 [ //11
                     {
-                        label: "\"...\"",
+                        label: "Continue",
                         newScene: 18,
                         newChoice: 12,
                         newImage: -1,
@@ -8365,7 +8783,381 @@ export function createChoices(chapterSection) {
                 ],
                 [ //12
                     {
+                        label: "\"...\"",
+                        newScene: 20,
+                        newChoice: 13,
+                        newImage: -1, //the hallway
+                        key: "0"
+                    }
+                ],
+                [ //13
+                    {
+                        label: "Explore the doors",
+                        newScene: 22,
+                        newChoice: 14,
+                        newImage: -1,
+                        key: "0"
+                    },
+                    {
+                        label: "Go to the stairs",
+                        newScene: 0,
+                        newChoice: 0,
+                        newImage: 44, //stair shaft
+                        key: "1",
+                        newSection: "Stairs"
+                    }
+                ],
+                    [ //14 (exploring the doors with Pepper only)
+                        {
+                            label: "Room 106",
+                            newScene: 24,
+                            newChoice: 15,
+                            newImage: -1,
+                            remove: true,
+                            key: "0"
+                        },
+                        {
+                            label: "Room 108",
+                            newScene: 25,
+                            newChoice: 15,
+                            newImage: -1,
+                            remove: true,
+                            key: "1"
+                        },
+                        {
+                            label: "Room 110",
+                            newScene: 28,
+                            newChoice: 16,
+                            newImage: -1,
+                            remove: true,
+                            key: "2",
+                            condition: 28,
+                            type: "boolean"
+                        },
+                        {
+                            label: "Room 112",
+                            newScene: 26,
+                            newChoice: 15,
+                            newImage: -1,
+                            remove: true,
+                            key: "3"
+                        }
+                    ],
+                    [ //15
+                        {
+                            label: "Leave",
+                            newScene: 27,
+                            newChoice: 14,
+                            newImage: -1,
+                            key: "0"
+                        }
+                    ],
+                    [ //16
+                        {
+                            label: "Leave",
+                            newScene: 29,
+                            newChoice: 17,
+                            newImage: -1,
+                            key: "0"
+                        }
+                    ],
+                    [ //17
+                        {
+                            label: "\"...\"",
+                            newScene: 31,
+                            newChoice: 18,
+                            newImage: -1,
+                            key: "0",
+                            sfx: "/sfx/monster screeches.mp3",
+                            loop: true
+                        }
+                    ],
+                    [ //18
+                        {
+                            label: "\"...\"",
+                            newScene: 32,
+                            newChoice: 19,
+                            newImage: -1,
+                            key: "0"
+                        }
+                    ],
+                    [ //19 (add muffled howling + footsteps sfx)
+                        {
+                            label: "Run to the stairs",
+                            newScene: 33,
+                            newChoice: 20,
+                            newImage: -1,
+                            key: "0"
+                        }
+                    ],
+                    [ //20
+                        {
+                            label: "Continue",
+                            newScene: 0,
+                            newChoice: 0,
+                            newImage: 44, //stair shaft
+                            key: "0",
+                            newSection: "Stairs"
+                        }
+                    ]
+            ];
+        case "Stairs":
+            return [
+                [ //0
+                    {
+                        label: "\"...\"",
+                        newScene: 1,
+                        newChoice: 1,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //1
+                    {
+                        label: "\"...\"",
+                        newScene: 5,
+                        newChoice: 2,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //2
+                    {
+                        label: "Go upstairs",
+                        newScene: 8,
+                        newChoice: 3,
+                        newImage: -1,
+                        key: "0"
+                    },
+                    {
+                        label: "Go downstairs",
+                        newScene: 48,
+                        newChoice: 24,
+                        newImage: -1,
+                        key: "1"
+                    }
+                ],
+                [ //3 (go upstairs)
+                    {
+                        label: "\"...\"",
+                        newScene: 11,
+                        newChoice: 4,
+                        newImage: 43,
+                        key: "0"
+                    }
+                ],
+                [ //4
+                    {
+                        label: "\"...\"",
+                        newScene: 12,
+                        newChoice: 5,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //5
+                    {
+                        label: "\"...\"",
+                        newScene: 15,
+                        newChoice: 6,
+                        newImage: -1,
+                        key: "0",
+                        sfx: "/sfx/monster screeches.mp3",
+                        loop: true
+                    }
+                ],
+                [ //6
+                    {
+                        label: "\"...\"",
+                        newScene: 18,
+                        newChoice: 7,
+                        newImage: 44, //stairs again
+                        key: "0"
+                    }
+                ],
+                [ //7
+                    {
+                        label: "\"...\"",
+                        newScene: 21,
+                        newChoice: 8,
+                        newImage: 45, //the beige hallways
+                        key: "0"
+                    }
+                ],
+                [ //8
+                    {
+                        label: "Continue",
+                        newScene: 23,
+                        newChoice: 9,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //9
+                    {
+                        label: "\"...\"",
+                        newScene: 26,
+                        newChoice: 10,
+                        newImage: 19,
+                        key: "0",
+                        sfx: "stop"
+                    }
+                ],
+                [ //10
+                    {
+                        label: "\"...\"",
+                        newScene: 28,
+                        newChoice: 11,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //11
+                    {
+                        label: "\"...\"",
+                        newScene: 30,
+                        newChoice: 13,
+                        newImage: 46, //distorted picture
+                        key: "0"
+                    }
+                ],
+                [ //12 (Roxy sees Sayori)
+                    {
+                        label: "\"...\"",
+                        newScene: 33,
+                        newChoice: 13,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //13
+                    {
+                        label: "\"...\"",
+                        newScene: 34,
+                        newChoice: 14,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //14
+                    {
+                        label: "\"...\"",
+                        newScene: 36,
+                        newChoice: 18,
+                        newImage: 24,
+                        key: "0",
+                    }
+                ],
+                [ //15 (Roxy)
+                    {
+                        label: "\"...\"",
+                        newScene: 37,
+                        newChoice: 18,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //16 (Alicia/Ben)
+                    {
+                        label: "\"...\"",
+                        newScene: 38,
+                        newChoice: 18,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //17 (Pepper)
+                    {
+                        label: "\"...\"",
+                        newScene: 40,
+                        newChoice: 18,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //18
+                    {
+                        label: "\"...\"",
+                        newScene: 41,
+                        newChoice: 19,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //19
+                    {
+                        label: "\"...\"",
+                        newScene: 44,
+                        newChoice: 20,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //20
+                    {
+                        label: "\"...\"",
+                        newScene: 45,
+                        newChoice: 21,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //21
+                    {
+                        label: "\"...\"",
+                        newScene: 46,
+                        newChoice: 22,
+                        newImage: 19,
+                        key: "0",
+                        sfx: "/sfx/smack.mp3",
+                        song: "stop"
+                    }
+                ],
+                [ //22
+                    {
+                        label: "\"...\"",
+                        newScene: 47,
+                        newChoice: 23,
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //23 (end of act 3)
+                    {
+                        label: "Continue",
+                        
 
+                        newImage: -1,
+                        key: "0"
+                    }
+                ],
+                [ //24 (going downstairs first)
+                    {
+                        label: "\"...\"",
+                        newScene: 49,
+                        newChoice: 25,
+                        newImage: 45, //the basement corridors
+                        key: "0"
+                    }
+                ],
+                [ //25
+                    {
+                        label: "\"...\"",
+                        newScene: 46,
+                        newChoice: 26,
+                        newImage: -1,
+                        key: "0",
+                        sfx: "/sfx/monster screeches.mp3",
+                        loop: true
+                    }
+                ],
+                [ //26
+                    {
+                        label: "\"...\"",
+                        newScene: 50,
+                        newChoice: 8,
+                        newImage: -1,
+                        key: "0"
                     }
                 ]
             ]

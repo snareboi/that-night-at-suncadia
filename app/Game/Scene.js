@@ -155,6 +155,15 @@ export default function Scene() {
 
       //27
       false, //did you lead?
+
+      //28
+      false, //did you find the almanac and therefore know the spell?
+
+      //29
+      0, //Sayori death timer. (If greater than 4, she is dead)
+
+      //30
+      0, //did you run away during the Phobos sound? 0 - weren't there, 1 - you didn't, 2 - you did
     ]);
 
     const pictureStyle = {
@@ -233,7 +242,8 @@ export default function Scene() {
       } else {
         updateScene(choice.newScene);
         updateChoices(choice.newChoice);
-      }      
+      }
+      // console.log(scene + " " + currChoices);      
     }
 
     //updates a condition

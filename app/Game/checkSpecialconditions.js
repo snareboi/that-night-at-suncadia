@@ -386,7 +386,7 @@ export function checkSpecialCondition(choices, section, conditions) {
         if (conditions[8]) { //if you helped Ben through his problems
         choices[66][0].newScene = 111;
         choices[66][0].newChoice = 67;
-        choices[66][0].song = "/audio/Hug Energy.mp3";
+        
         choices[66][0].sfx = "";
         choices[66][0].condition = 19;
         choices[66][0].type = "boolean"
@@ -632,6 +632,7 @@ export function checkSpecialCondition(choices, section, conditions) {
             
             choices[85][0].newScene = 116;
             choices[87][0].newScene = 120;
+            choices[122][0].newScene = 171;
         }
 
         if (conditions[21] >= 4) { //Pepper's there
@@ -664,7 +665,7 @@ export function checkSpecialCondition(choices, section, conditions) {
         }
 
         if (conditions[13]) { //went to the lodge
-            choices[56][0].newChoice = 76;
+            choices[56][0].newScene = 76;
             choices[98][0].newScene = 147;
         }
 
@@ -725,32 +726,47 @@ export function checkSpecialCondition(choices, section, conditions) {
             choices[116][0].newScene = 147;
             choices[119][0].newScene = 168;
         }
+
+        if (conditions[23] > 6) {
+            choices[87][0].newChoice = 121;
+            choices[87][1].newChoice = 121;
+        }
         break;
     case "Stronghold A":
         if (conditions[16] && conditions[21] >= 4) { //if Pepper and Roxy are there
             choices[0][0].newScene = 2;
             choices[0][0].newChoice = 1;
 
+            choices[40][0].newScene = 63;
         } else if (conditions[21] >= 4) { //if just Pepper is there
             choices[0][0].newScene = 1;
             choices[0][0].newChoice = 1;
             
+            choices[40][0].newScene = 61;
         }
 
         if (conditions[21] >= 4) { //if Pepper is there
             choices[6][0].newChoice = 7;
+            choices[16][0].newChoice = 17;
+            choices[46][0].newScene = 71;
+            choices[47][0].newScene = 73;
+            
+            choices[47][0].newChoice = 25;
         } 
 
         if (conditions[16] && conditions[21] >= 3) { //if Roxy is there
             choices[8][0].newScene = 20;
             choices[11][0].newScene = 24;
             choices[11][1].newScene = 26;
+            choices[44][0].newChoice = 45;
         }
 
         if (conditions[16] && conditions[21] >= 3) { //if at least one of either Roxy or Pepper are there
             choices[2][0].newScene = 7;
+            choices[39][0].newChoice = 40;
         } else if (conditions[21] >= 4) {
             choices[2][0].newScene = 8;
+            choices[39][0].newChoice = 40;
         }
 
         if (conditions[14] == 1) { //if Ben's alive
@@ -761,18 +777,48 @@ export function checkSpecialCondition(choices, section, conditions) {
             choices[7][0].newScene = 18;
 
             choices[10][0].newScene = 22;
+            choices[39][0].newScene = 60;
+            choices[43][0].newScene = 66;
+            choices[44][0].newScene = 68;
         }
 
         if (conditions[13]) { //if you went to the lodge
             choices[4][0].newScene = 12;
-        } else if (conditions[15]) { //if you went to the 
+            choices[36][0].newScene = 55;
+        } else if (conditions[15]) { //if you went to the bathroom
             choices[5][0].newChoice = 10;
+            choices[51][0].newScene = 78;
         }
 
+        if (conditions[11]) { //if you ran into the monster at any point
+            if (choices[25][2] != "") {
+                choices[25][2].newChoice = 27;
+                choices[25][2].condition = 28;
+                choices[25][2].type = "boolean";
+            }
+            
+
+            choices[29][0].newScene = 49;
+
+            if (choices[49][5] != "") {
+                choices[49][5].newChoice = 52;
+                choices[49][5].condition = 28;
+                choices[49][5].type = "boolean";
+            }
+        }
+
+        if (conditions[9] == 2) { //if you gave Mabel the jacket
+            choices[49][2].newScene = 76;
+            choices[49][2].newChoice = 51;
+        }
+
+        if (conditions[21] >= 3 && conditions[16] && conditions[25]) { //you found the guns when Roxy was there
+            choices[37][0].newChoice = 41; //add a gunshot sfx
+        }
         
         break;
     case "Stronghold B": 
-        if (conditions[16]) {
+        if (conditions[16]) { //if Roxy's still alive
             choices[1][0].newScene = 3;
             choices[2][0].newScene = 5;
             choices[3][0].newChoice = 4;
@@ -780,22 +826,104 @@ export function checkSpecialCondition(choices, section, conditions) {
             choices[6][0].newScene = 12;
             choices[10][0].newScene = 17;
             choices[11][0].newScene = 19;
+            choices[12][0].newScene = 21;
+            choices[13][0].newScene = 23;
+            choices[16][0].newScene = 30;
+            choices[14][0] = "";
         }
 
-        if (conditions[13]) {
+        if (conditions[13]) { //if you went to the lodge at all
             choices[3][0].newScene = 7;
         }
         
-        if (conditions[14] == 1) {
+        if (conditions[14] == 1) { //if you saved Ben
             choices[5][0].newScene = 10;
         }
 
-        if (conditions[15]) {
+        if (conditions[15]) { //if you went to the bathroom to at the park (encountered the monster at the park)
             choices[4][0].newChoice = 7;
-            if (!conditions[16]) {
+            if (!conditions[16]) { //if Roxy's alive after doing that
                 choices[3][0].newChoice = 7;
             }
         }
+        break;
+    case "Stairs":
+        if (conditions[25] && conditions[28]) { //you have the gun and the almanac
+            choices[0][0].newScene = 4;
+        } else if (conditions[28]) { //you have the almanac only
+            choices[0][0].newScene = 3;
+        } else if (conditions[25]) { //you have the gun only
+            choices[0][0].newScene = 2;
+        }
+
+        if (!conditions[20] && conditions[16]) { //you're with Roxy and Pepper
+            choices[1][0].newScene = 7;
+            choices[2][0].newScene = 10;
+            choices[4][0].newScene = 14;
+            choices[5][0].newScene = 17;
+            choices[6][0].newScene = 20;
+            choices[8][0].newScene = 25;
+            choices[18][0].newScene = 43;
+            choices[26][0].newScene = 52;
+
+        } else if (!conditions[20] || conditions[21] >= 4) { //you're with Pepper
+            choices[1][0].newScene = 6;
+            choices[2][0].newScene = 9;
+            choices[4][0].newScene = 13;
+            choices[5][0].newScene = 16;
+            choices[6][0].newScene = 19;
+            choices[8][0].newScene = 24;
+            choices[18][0].newScene = 42;
+            choices[26][0].newScene = 51;
+        } //else you're alone
+
+        if (!conditions[20] || conditions[21] >= 4) { //if you're with Pepper
+            choices[7][0].newScene = 22;
+        }
+
+        if (conditions[16] && !conditions[20]) {
+            choices[11][0].newChoice = 12;
+        }
+
+
+        if (conditions[29] >= 4) { //if Sayori's dead
+            choices[10][0].newScene = 27;
+            choices[13][0].newScene = 35;
+        }
+
+        if (conditions[29] >= 4 && (!conditions[20] || conditions[21] >= 4)) { //Sayori's dead and Pepper's there
+            choices[11][0].newScene = 31;
+        } else if (!conditions[20] || conditions[21] >= 4) { //if Pepper's there and Sayori'd alive
+            choices[11][0].newScene = 32;
+        } else if (conditions[29] >= 4) { //if Sayori's dead and you're alone
+            choices[11][0].newScene = 29;
+        }
+
+        if (conditions[14] == 1) { //if you saved Ben
+            choices[16][0].newScene = 39;
+        }
+
+
+        //basement bodies
+
+        if (!conditions[16] || (conditions[21] < 3 && conditions[20])) { //Roxy's death conditions
+            choices[14][0].newChoice = 15;
+        } else if (!conditions[20]) { //Alicia/Ben's death conditions
+            choices[14][0].newChoice = 16;
+        } else if (conditions[21] < 4 && conditions[20]) { //Pepper's death conditions
+            choices[14][0].newChoice = 17;
+        }
+
+        if (!conditions[20]) {
+            choices[15][0].newChoice = 16;
+        } if (conditions[21] < 4 && conditions[20]) {
+            choices[15][0].newChoice = 17;
+        }
+
+        if (conditions[21] < 4 && conditions[20]) {
+            choices[16][0].newChoice = 17;
+        }
+
         break;
     }
 
